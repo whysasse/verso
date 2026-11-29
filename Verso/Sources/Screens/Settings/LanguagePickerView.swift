@@ -27,7 +27,6 @@ struct LanguagePickerView: View {
                             }
                         }
                     }
-                    .buttonStyle(.plain)
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }

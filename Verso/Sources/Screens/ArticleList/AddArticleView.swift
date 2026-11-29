@@ -69,22 +69,19 @@ struct AddArticleView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
+                // FAB-334 phase 7 (FAB-326): the system close button -- a real
+                // `Button(role: .close)` in the cancellation slot -- replaces the
+                // hand-drawn `VersoToolbarIconButton` ✕, so it gets the platform's
+                // glass treatment, 44pt target and placement for free.
+                ToolbarItem(placement: .cancellationAction) {
                     if showsDismissToolbarButton {
-                        VersoToolbarIconButton(
-                            systemName: "xmark",
-                            accent: themeManager.colors.accent,
-                            action: {
-                                // No-op if there's nothing in flight, or it already finished.
-                                saveTask?.cancel()
-                                dismiss()
-                            },
-                            iconPointSize: 17,
-                            labelWidth: 44,
-                            labelHeight: 44,
-                            accessibilityLabel: L10n.AddArticle.closeAccessibilityLabel,
-                            accessibilityHint: L10n.AddArticle.closeAccessibilityHint
-                        )
+                        Button(role: .close) {
+                            // No-op if there's nothing in flight, or it already finished.
+                            saveTask?.cancel()
+                            dismiss()
+                        }
+                        .accessibilityLabel(L10n.AddArticle.closeAccessibilityLabel)
+                        .accessibilityHint(L10n.AddArticle.closeAccessibilityHint)
                     }
                 }
                 ToolbarItem(placement: .principal) {
@@ -118,10 +115,9 @@ struct AddArticleView: View {
                 autocorrectionDisabled: true
             )
 
-            Button(L10n.AddArticle.idleSave) {
+            VersoPrimaryButton(L10n.AddArticle.idleSave, theme: themeManager.colors) {
                 saveTask = Task { await save() }
             }
-            .buttonStyle(VersoButtonStyle(variant: .primary, theme: themeManager.colors))
             .disabled(!isValidURL)
 
             Spacer()
@@ -144,15 +140,13 @@ struct AddArticleView: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             VStack(spacing: VersoSpacing.sm) {
-                Button(L10n.Share.duplicateUpdateExisting) {
+                VersoPrimaryButton(L10n.Share.duplicateUpdateExisting, theme: themeManager.colors) {
                     saveTask = Task { await applyDuplicateReplace(pending: pending, existingPath: existingPath) }
                 }
-                .buttonStyle(VersoButtonStyle(variant: .primary, theme: themeManager.colors))
 
-                Button(L10n.Share.duplicateSaveCopy) {
+                VersoSecondaryButton(L10n.Share.duplicateSaveCopy, theme: themeManager.colors) {
                     saveTask = Task { await applyDuplicateCopy(pending: pending) }
                 }
-                .buttonStyle(VersoButtonStyle(variant: .secondary, theme: themeManager.colors))
 
                 Button(L10n.Share.duplicateCancel) {
                     viewState = .idle
@@ -235,10 +229,9 @@ struct AddArticleView: View {
             }
 
             VStack(spacing: VersoSpacing.sm) {
-                Button(L10n.AddArticle.failureTryAgain) {
+                VersoPrimaryButton(L10n.AddArticle.failureTryAgain, theme: themeManager.colors) {
                     viewState = .idle
                 }
-                .buttonStyle(VersoButtonStyle(variant: .primary, theme: themeManager.colors))
 
                 if let url = failedURL {
                     Link(destination: url) {
@@ -248,7 +241,7 @@ struct AddArticleView: View {
                             .frame(maxWidth: .infinity)
                             .frame(height: 50)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.borderless)
                 }
             }
             .padding(.horizontal, VersoSpacing.md)

@@ -36,14 +36,12 @@ struct AnalyticsConsentView: View {
             // equal-prominence consent, and privacy-first is a real differentiator here,
             // two equal-weight buttons is the safer, more on-brand choice.
             VStack(spacing: VersoSpacing.sm) {
-                Button(L10n.Onboarding.analyticsConsentAcceptCta) {
+                VersoSecondaryButton(L10n.Onboarding.analyticsConsentAcceptCta, theme: colors) {
                     AnalyticsService.shared.optIn()
                     onNext()
                 }
-                .buttonStyle(VersoButtonStyle(variant: .secondary, theme: colors))
 
-                Button(L10n.Onboarding.analyticsConsentDeclineCta, action: onNext)
-                    .buttonStyle(VersoButtonStyle(variant: .secondary, theme: colors))
+                VersoSecondaryButton(L10n.Onboarding.analyticsConsentDeclineCta, theme: colors, action: onNext)
             }
             .padding(.horizontal, VersoSpacing.lg)
             .padding(.bottom, VersoSpacing.xl)

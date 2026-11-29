@@ -3,8 +3,9 @@ import SwiftUI
 // FAB-334 phase 4: split out of VersoNavigationBar.swift (deleted). That file bundled
 // this button with the VersoNavigationBar modifier -- phase 1 tried to delete the
 // whole file as "dead code" and broke the build, because this component is very much
-// alive: ReadingChrome (out of scope for the whole epic) and AddArticleView/ImportView
-// all depend on it. It survives here on its own, unrelated to the navigation-bar
+// alive: ReadingChrome (out of scope for the whole epic) depends on it. Phase 7 moved
+// AddArticleView/ImportView's ✕ to the system `Button(role: .close)`, so ReadingChrome is
+// now its only caller. It survives here on its own, unrelated to the navigation-bar
 // chrome the rest of the file existed for.
 
 /// Icon-only control matching article list toolbar styling: plain button, no system tint, accent foreground.

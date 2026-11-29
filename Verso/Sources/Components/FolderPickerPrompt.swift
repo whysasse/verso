@@ -22,14 +22,11 @@ struct FolderPickerPrompt: View {
             Button(action: onChoose) {
                 Text(L10n.Error.noFolderCta)
                     .font(VersoTypography.UI.button)
-                    .foregroundColor(themeManager.colors.background)
-                    .padding(.horizontal, VersoSpacing.md)
-                    .padding(.vertical, VersoSpacing.sm)
-                    .background(themeManager.colors.accent)
-                    .cornerRadius(VersoRadius.pill)
+                    .foregroundStyle(themeManager.colors.background)
             }
-            .buttonStyle(.plain)
-            .tint(.clear)
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .tint(themeManager.colors.accent)
             .padding(.top, VersoSpacing.xs)
         }
         .padding(VersoSpacing.md)

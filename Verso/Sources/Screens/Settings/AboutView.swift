@@ -63,7 +63,7 @@ struct AboutView: View {
                 .frame(minHeight: 44)
                 .padding(.horizontal, VersoSpacing.md)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
 
             Rectangle().frame(height: 1).foregroundColor(colors.border).padding(.horizontal, VersoSpacing.md)
 
@@ -86,7 +86,7 @@ struct AboutView: View {
                 .frame(minHeight: 44)
                 .padding(.horizontal, VersoSpacing.md)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
 
             Rectangle().frame(height: 1).foregroundColor(colors.border).padding(.horizontal, VersoSpacing.md)
 
@@ -104,7 +104,7 @@ struct AboutView: View {
                 .frame(minHeight: 44)
                 .padding(.horizontal, VersoSpacing.md)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
         }
     }
 

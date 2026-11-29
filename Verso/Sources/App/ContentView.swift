@@ -81,7 +81,7 @@ struct ThemeCard: View {
             .background(colors.surface)
             .cornerRadius(12)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.borderless)
         .padding(.vertical, 4)
     }
 }

@@ -55,7 +55,10 @@ struct OnboardingFlowView: View {
         Button(L10n.Onboarding.tourSkip, action: finishOnboarding)
             .font(VersoTypography.UI.input)
             .foregroundColor(colors.textSecondary)
-            .buttonStyle(.plain)
+            .buttonStyle(.borderless)
+            // FAB-310: was a bare ~36x22pt text target; pad out to the 44pt minimum.
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
     }
 
     private var pageDots: some View {

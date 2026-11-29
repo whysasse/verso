@@ -41,7 +41,6 @@ struct FontPickerView: View {
                         }
                         .padding(.vertical, VersoSpacing.xxs)
                     }
-                    .buttonStyle(.plain)
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }

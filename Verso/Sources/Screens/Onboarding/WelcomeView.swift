@@ -30,8 +30,7 @@ struct WelcomeView: View {
 
             Spacer()
 
-            Button(L10n.Onboarding.welcomeCta, action: onNext)
-                .buttonStyle(VersoButtonStyle(variant: .primary, theme: colors))
+            VersoPrimaryButton(L10n.Onboarding.welcomeCta, theme: colors, action: onNext)
                 .padding(.horizontal, VersoSpacing.lg)
                 .padding(.bottom, VersoSpacing.xl)
         }
