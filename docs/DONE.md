@@ -2,9 +2,29 @@
 
 > Archive of all completed issues. See [BACKLOG.md](BACKLOG.md) for open work.
 
-**213 completed issues.**
+**217 completed issues.**
 
 ## iOS
+
+### FAB-334 phase 7: button sweep (2026-11-29)
+
+- [x] 🟠 **FAB-334 phase 7** · Button sweep: system button styles replace `.plain` and `VersoButtonStyle`  `Done` `High`
+  Per [plans/FAB-334-1.1-native-shell-plan.md](plans/FAB-334-1.1-native-shell-plan.md)'s phase 7. **Code-complete; the full on-device screenshot matrix (four themes, large Dynamic Type, iPhone SE, R3/R1 checks) is Fabio's and has not been run.**
+
+  * **`VersoButtonStyle` retired.** Replaced by `VersoPrimaryButton` (system `.borderedProminent`) and `VersoSecondaryButton` (system `.bordered`) in `VersoButton.swift`. They keep two things on purpose: the accent tint, and FAB-305's `theme.background`-on-`theme.accent` label colour (accent isn't reliably light enough for the system's white in all four themes — **check this first in the matrix**). The `.text`/`.icon` variants had no callers outside the file's own preview.
+  * **Hand-rolled primary buttons** (`FolderPickerPrompt`, three in `ImportView`, two in `ShareView`) moved to the same system styles; the Share Extension target doesn't compile `Sources/`, so it uses the styles inline.
+  * **Add Article's ✕ and Import's ✕** are now `Button(role: .close)` in the `.cancellationAction` slot (system glass, 44pt, placement) instead of `VersoToolbarIconButton`.
+  * **Remaining `.plain` → `.borderless` or the default**, case by case: onboarding Skip, onboarding folder row, Settings theme swatches (several buttons in one `Form` row need `.borderless`), About rows, Add Article's "Open in Safari", Import's "Import another", the dev theme rows. `Form`/`List` row buttons (Settings folder row, Language and Font pickers, the collapsible section header) just drop the style.
+  * **Deliberately left as `.plain`:** the 8 in `ReadingChrome`/`ReadingControls` (reading view is out of scope for the whole epic), plus three more in the reader's own surfaces that the plan's "8" didn't name: `RelatedArticlesSection` (2), `ImmersiveHintPill` (1), and `VersoToolbarIconButton`, which only `ReadingChrome` still uses.
+
+- [x] 🟠 **FAB-310** · Touch targets below 44×44, against our own spec  `Done` `High`
+  Critique §3.4. Every row of the original table is now closed: the reader font stepper and line-spacing buttons by FAB-311, Settings' stepper (44×44 `.borderless` buttons) by phase 3, the search-bar clear ✕ by phase 5 (`SearchBar` deleted for `.searchable`), the list header's packed icons by phase 4's real toolbar, and onboarding "Skip" by this phase (`minWidth/minHeight: 44` — it was the last one, ~36×22).
+
+- [x] 🟠 **FAB-313** · The analytics toggle has no VoiceOver label  `Done` `High`
+  Critique §7.4. Absorbed by phase 3: Settings is a `Form` and the toggle is `Toggle(isOn:) { Text(label); Text(subtitle) }`, so it announces its own name. The same entry's second half (the fixed 320pt filter panel, and the tag search shown with zero tags) was closed by phase 5's `FilterSheet`.
+
+- [x] 🟡 **FAB-326** · Five different ways to close or go back  `Done` `Medium`
+  Critique §3.10. Settings has the system back button (phase 4), Add Article and Import use the system `Button(role: .close)` (this phase), and the Filter panel is a real sheet with grabber and "Done" (phase 5). The reader's top bar and control sheets are the two rows deliberately left out of the shell epic.
 
 ### FAB-334 phase 6: list and select mode (2026-09-14)
 

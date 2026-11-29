@@ -73,7 +73,7 @@ struct DesignSystemPreview: View {
                                     .stroke(colors.border, lineWidth: selectedTheme == theme ? 0 : 1)
                             )
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.borderless)
                     }
                 }
             }

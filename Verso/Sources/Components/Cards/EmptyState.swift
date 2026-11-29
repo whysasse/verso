@@ -30,8 +30,7 @@ struct EmptyState: View {
                     .foregroundColor(colors.textPrimary)
 
                 if let ctaTitle, let onAction {
-                    Button(ctaTitle, action: onAction)
-                        .buttonStyle(VersoButtonStyle(variant: .primary, theme: colors))
+                    VersoPrimaryButton(ctaTitle, theme: colors, action: onAction)
                         .padding(.horizontal, VersoSpacing.xl)
                 }
 

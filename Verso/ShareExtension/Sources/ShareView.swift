@@ -86,14 +86,17 @@ struct ShareView: View {
                     Text(L10n.Share.duplicateUpdateExisting)
                         .font(.system(size: 16, weight: .semibold))
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(colors.accent)
-                        // Matches VersoButtonStyle.primary's contrast fix (FAB-305) — accent
+                        // Matches VersoPrimaryButton's contrast fix (FAB-305) — accent
                         // isn't reliably light enough for literal white in every theme.
                         .foregroundStyle(colors.background)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 }
-                .buttonStyle(.plain)
+                // FAB-334 phase 7: system style. The Share Extension target doesn't
+                // compile the app's `Sources/` (so no `VersoPrimaryButton` here), hence
+                // the inline equivalent.
+                .buttonStyle(.borderedProminent)
+                .buttonBorderShape(.roundedRectangle(radius: 10))
+                .controlSize(.large)
+                .tint(colors.accent)
 
                 Button {
                     viewModel.chooseSaveCopy(pending: pending)
@@ -101,16 +104,11 @@ struct ShareView: View {
                     Text(L10n.Share.duplicateSaveCopy)
                         .font(.system(size: 16, weight: .semibold))
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
-                        .background(colors.surface)
-                        .foregroundStyle(colors.accent)
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                .stroke(colors.border, lineWidth: 1)
-                        )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.bordered)
+                .buttonBorderShape(.roundedRectangle(radius: 10))
+                .controlSize(.large)
+                .tint(colors.accent)
 
                 Button(L10n.Share.cancel) {
                     extensionContext?.completeRequest(returningItems: [], completionHandler: nil)

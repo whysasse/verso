@@ -17,7 +17,7 @@
 
 Issues continue the FAB-xx sequence from Linear (migration 2026-06-12). New issues receive the next available FAB-xx number in sequence.
 
-**27 open issues** across iOS, Web, Design, and Infra (recounted 2026-09-08, +FAB-338 opened same day, -FAB-319/-FAB-320 closed 2026-09-14 — the inline "which ones are done" enumeration this line used to carry had drifted out of sync with actual closures several times over, so it's dropped in favor of just the count; DONE.md is the actual record of what's closed). 30 were opened 2026-09-01/03 from [DESIGN_CRITIQUE_2026-09-01.md](DESIGN_CRITIQUE_2026-09-01.md): FAB-306–329 (critique findings) and FAB-331–333 (found in the 2026-09-03 Ink + onboarding screenshot pass). **FAB-334** is the 1.1 native-shell epic agreed 2026-09-03 — read it before picking up any chrome issue, since it absorbs several.
+**24 open issues** across iOS, Web, Design, and Infra (recounted 2026-09-08, +FAB-338 opened same day, -FAB-319/-FAB-320 closed 2026-09-14, -FAB-310/-FAB-313/-FAB-326 closed 2026-11-29 — the inline "which ones are done" enumeration this line used to carry had drifted out of sync with actual closures several times over, so it's dropped in favor of just the count; DONE.md is the actual record of what's closed). 30 were opened 2026-09-01/03 from [DESIGN_CRITIQUE_2026-09-01.md](DESIGN_CRITIQUE_2026-09-01.md): FAB-306–329 (critique findings) and FAB-331–333 (found in the 2026-09-03 Ink + onboarding screenshot pass). **FAB-334** is the 1.1 native-shell epic agreed 2026-09-03 — read it before picking up any chrome issue, since it absorbs several.
 
 ## Working mode — back to normal (Fabio back at his Mac, 2026-09-08)
 
@@ -109,54 +109,11 @@ Excludes the iPad epic (FAB-131, FAB-152–162) and the Phase 3 expansion backlo
 
 Source: [DESIGN_CRITIQUE_2026-09-01.md](DESIGN_CRITIQUE_2026-09-01.md). Section references below point into it. All contrast ratios are computed (WCAG 2.1 relative luminance), not eyeballed.
 
-- [ ] 🟠 **FAB-310** · Touch targets below 44×44, against our own spec  `Todo` `High`
-  ## Scope
-
-  Critique §3.4. [accessibility-specs.md](accessibility-specs.md) §2.1 calls 44×44pt mandatory and names the font stepper explicitly.
-
-  | Control | Actual | Where |
-  |---|---|---|
-  | Reader font size `A` − / `A` + | ~**14×17** / ~**20×24** — bare `Text("A")`, no frame | `ReadingControls.fontControls` |
-  | Settings font size − / + | **32×32** | `SettingsView.readingSection` |
-  | Reader line-spacing buttons | 44×**36** | `ReadingControls.fontControls` |
-  | Onboarding "Skip" | ~**36×22** — bare text, no padding | `QuickTourView.skipButton` |
-  | Search-bar clear `✕` | default symbol size, no frame | `SearchBar` |
-
-  Spec §2.2 also requires 8pt of dead space between adjacent targets; the list header packs four 44pt buttons at `HStack(spacing: 2)`.
-
-  The reader font stepper is handled in **FAB-311** along with the rest of that sheet's problems; the others belong here.
-
-- [ ] 🟠 **FAB-313** · The analytics toggle has no VoiceOver label  `Todo` `High`
-  ## Scope
-
-  Critique §7.4. `SettingsView.privacySection` uses `Toggle("", isOn: $analyticsOptIn).labelsHidden()` with the visible label as a separate `Text`, so the switch announces with no name. Add `.accessibilityLabel(L10n.Settings.analyticsRowLabel)`.
-
-  Small enough to fold into another Settings issue if convenient.
-
 ### Design critique 2026-09-01 — article list
 
   Also seen: the panel is a fixed `width: 320` — ~80% of a 393pt screen and **~85% of the 375pt iPhone SE**, leaving a dismiss strip of roughly 55pt, too narrow to read as "tap outside to close". Use a fraction with a maximum rather than a fixed width. And with zero tags in the library it still renders a "Search tags…" field above a lone "All tags" row, searching nothing — hide it when the tag list is empty.
 
 ### Design critique 2026-09-01 — design system consistency
-
-- [ ] 🟡 **FAB-326** · Five different ways to close or go back  `Backlog` `Medium`
-  ## Scope
-
-  Critique §3.10. Across the surfaces that have a dismiss control:
-
-  | Surface | Treatment |
-  |---|---|
-  | Settings | chevron in a filled near-white circle, top-leading, title centred |
-  | Add Article | ✕ in a filled near-white circle, top-leading, title centred |
-  | Reader top bar | bare chevron, no circle, top-leading, title centred |
-  | Filter panel | bare ✕, top-trailing, title leading |
-  | Reader control sheets | bare ✕, top-trailing, floating over content |
-
-  Leading vs trailing, circled vs bare, ✕ vs chevron — every axis varies, along no rule a user could learn. The circled variants also use a fill lighter than `surface`, so they read as system chrome rather than as part of the app.
-
-  ## Fix
-
-  Two patterns: push navigation gets a bare leading chevron; modal presentation gets a bare trailing ✕. Drop the circles. Overlaps with FAB-311, which removes the control sheets' ✕ entirely.
 
 ### Phase E — native iOS shell (1.1)
 
@@ -169,7 +126,7 @@ Source: [DESIGN_CRITIQUE_2026-09-01.md](DESIGN_CRITIQUE_2026-09-01.md). Section 
 
   ## Progress (2026-09-14)
 
-  Folded into 1.0, built before launch rather than as a 1.1 fast-follow (see Decision #2 correction below). Phases done so far, per [plans/FAB-334-1.1-native-shell-plan.md](plans/FAB-334-1.1-native-shell-plan.md): **phase 0** (material spike, verdict: proceed, tinted glass), **phase 1** (deployment target → iOS 26.0), **phase 2** (onboarding cut, FAB-348), **phase 3** (Settings → `Form` — its theme picker shipped a regression, fixed same day, see [DONE.md](DONE.md)), **phase 4** (navigation shell — R3 regression check confirmed by Fabio on-device), **phase 5** (search and filters — `.searchable` replaces `SearchBar`, `FilterPanel` → a real `.sheet`, **FAB-319 now fully done**), **phase 6** (list and select mode — **FAB-320 now fully done**; FAB-322's select-mode layout shift is softened via animation, not eliminated — real `EditMode` was rejected in R1 to protect scroll position). See [DONE.md](DONE.md) for all closed issues' full detail. FAB-326 partially absorbed by phase 4, not closed — see the plan doc's phase 4 section for exactly which rows remain. Phase 7 (sweep and verify) next — the last one.
+  Folded into 1.0, built before launch rather than as a 1.1 fast-follow (see Decision #2 correction below). Phases done so far, per [plans/FAB-334-1.1-native-shell-plan.md](plans/FAB-334-1.1-native-shell-plan.md): **phase 0** (material spike, verdict: proceed, tinted glass), **phase 1** (deployment target → iOS 26.0), **phase 2** (onboarding cut, FAB-348), **phase 3** (Settings → `Form` — its theme picker shipped a regression, fixed same day, see [DONE.md](DONE.md)), **phase 4** (navigation shell — R3 regression check confirmed by Fabio on-device), **phase 5** (search and filters — `.searchable` replaces `SearchBar`, `FilterPanel` → a real `.sheet`, **FAB-319 now fully done**), **phase 6** (list and select mode — **FAB-320 now fully done**; FAB-322's select-mode layout shift is softened via animation, not eliminated — real `EditMode` was rejected in R1 to protect scroll position). See [DONE.md](DONE.md) for all closed issues' full detail. FAB-326 partially absorbed by phase 4, not closed — see the plan doc's phase 4 section for exactly which rows remain. **Phase 7** (button sweep — FAB-310, FAB-313 and FAB-326 now closed; the on-device screenshot matrix is still Fabio's to run) is code-complete — see [DONE.md](DONE.md).
 
   ## Why this is an epic and not a skin
 

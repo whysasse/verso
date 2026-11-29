@@ -647,7 +647,6 @@ private struct ArticleListFetchedBody: View {
             .frame(maxWidth: .infinity, minHeight: 36, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)
         .accessibilityHint(L10n.Home.sectionToggleHint)
         .listRowInsets(EdgeInsets())

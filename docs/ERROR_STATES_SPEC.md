@@ -90,7 +90,7 @@ copy-cleanup pass, not fixed here.
 - Subheadline: `listSubtitle` style (15pt regular), `textSecondary`, centered, horizontal padding `spacing.md` (16pt)
 - Outer vertical spacing (icon → headline → subheadline → button stack): `spacing.md` (16pt)
 - Buttons stacked vertically, `spacing.sm` (12pt) gap:
-  - Primary: "Try Again" — the shared `VersoButtonStyle(.primary)` component (same styling as every other primary button in the system — no local override)
+  - Primary: "Try Again" — the shared `VersoPrimaryButton` component (system `.borderedProminent` since FAB-334 phase 7; was `VersoButtonStyle(.primary)`) (same styling as every other primary button in the system — no local override)
   - Secondary: "Open in Safari" — a plain `Link`, full-width, height 50pt, `button` style (17pt semibold), `accent` foreground, **no fill, no corner radius** (it's text, not a filled shape)
 - No "Dismiss" button — the sheet's own toolbar ✕ (always present) is how this state is exited without retrying
 - Note: URL stub is already saved; article row appears in list with parse-failed indicator

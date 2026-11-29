@@ -161,7 +161,9 @@ struct SettingsView: View {
                             ThemeSwatch(theme: theme, isSelected: isSelected, activeColors: themeManager.colors, height: 32)
                                 .frame(width: 80, height: 100)
                         }
-                        .buttonStyle(.plain)
+                        // `.borderless`, not default: several buttons share this one Form
+                        // row, and only `.borderless`/`.plain` keep each tappable on its own.
+                        .buttonStyle(.borderless)
                         .frame(maxWidth: .infinity)
                         .accessibilityAddTraits(isSelected ? .isSelected : [])
                     }
@@ -178,8 +180,10 @@ struct SettingsView: View {
                 LabeledContent(L10n.Settings.folderRowLabel) {
                     Text(folderBookmarkService.folderURL?.lastPathComponent ?? L10n.Settings.folderEmptyValue)
                 }
+                // Default Form buttons tint their label; this row's title should read as
+                // plain text like its neighbours.
+                .foregroundStyle(.primary)
             }
-            .buttonStyle(.plain)
 
             Button(L10n.Settings.importRowLabel) {
                 showImport = true

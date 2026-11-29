@@ -21,17 +21,11 @@ struct ImportView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    VersoToolbarIconButton(
-                        systemName: "xmark",
-                        accent: colors.accent,
-                        action: { dismiss() },
-                        iconPointSize: 17,
-                        labelWidth: 44,
-                        labelHeight: 44,
-                        accessibilityLabel: L10n.AddArticle.closeAccessibilityLabel,
-                        accessibilityHint: L10n.Import.closeAccessibilityHint
-                    )
+                // FAB-334 phase 7 (FAB-326): system close button, as in AddArticleView.
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .close) { dismiss() }
+                        .accessibilityLabel(L10n.AddArticle.closeAccessibilityLabel)
+                        .accessibilityHint(L10n.Import.closeAccessibilityHint)
                 }
             }
         }
@@ -89,21 +83,11 @@ struct ImportView: View {
                     .padding(.horizontal, VersoSpacing.xl)
             }
 
-            Button {
+            VersoPrimaryButton(L10n.Import.idleSelectFileButton, theme: colors) {
                 showFilePicker = true
-            } label: {
-                Text(L10n.Import.idleSelectFileButton)
-                    .font(VersoTypography.UI.button)
-                    .foregroundColor(colors.background)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 50)
-                    .background(colors.accent)
-                    .cornerRadius(10)
-                    .padding(.horizontal, VersoSpacing.xl)
             }
-            .buttonStyle(.plain)
+            .padding(.horizontal, VersoSpacing.xl)
             .disabled(folderBookmarkService.folderURL == nil)
-            .opacity(folderBookmarkService.folderURL == nil ? 0.4 : 1)
 
             Spacer()
         }
@@ -147,19 +131,10 @@ struct ImportView: View {
             }
 
             VStack(spacing: VersoSpacing.sm) {
-                Button {
+                VersoPrimaryButton(L10n.Import.doneDoneButton, theme: colors) {
                     dismiss()
-                } label: {
-                    Text(L10n.Import.doneDoneButton)
-                        .font(VersoTypography.UI.button)
-                        .foregroundColor(colors.background)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 50)
-                        .background(colors.accent)
-                        .cornerRadius(10)
-                        .padding(.horizontal, VersoSpacing.xl)
                 }
-                .buttonStyle(.plain)
+                .padding(.horizontal, VersoSpacing.xl)
 
                 Button {
                     orchestrator.reset()
@@ -168,7 +143,7 @@ struct ImportView: View {
                         .font(VersoTypography.UI.input)
                         .foregroundColor(colors.accent)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.borderless)
             }
 
             Spacer()
@@ -194,19 +169,10 @@ struct ImportView: View {
                     .padding(.horizontal, VersoSpacing.xl)
             }
 
-            Button {
+            VersoPrimaryButton(L10n.AddArticle.failureTryAgain, theme: colors) {
                 orchestrator.reset()
-            } label: {
-                Text(L10n.AddArticle.failureTryAgain)
-                    .font(VersoTypography.UI.button)
-                    .foregroundColor(colors.background)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 50)
-                    .background(colors.accent)
-                    .cornerRadius(10)
-                    .padding(.horizontal, VersoSpacing.xl)
             }
-            .buttonStyle(.plain)
+            .padding(.horizontal, VersoSpacing.xl)
 
             Spacer()
         }

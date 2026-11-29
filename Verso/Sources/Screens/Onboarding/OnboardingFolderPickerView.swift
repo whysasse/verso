@@ -63,8 +63,7 @@ struct OnboardingFolderPickerView: View {
                     .cornerRadius(VersoRadius.md)
                     .overlay(RoundedRectangle(cornerRadius: VersoRadius.md).stroke(colors.border, lineWidth: 1))
                 }
-                .buttonStyle(.plain)
-                .tint(.clear)
+                .buttonStyle(.borderless)
 
                 Text(L10n.Onboarding.folderObsidianTip)
                     .font(VersoTypography.UI.caption)
@@ -78,11 +77,10 @@ struct OnboardingFolderPickerView: View {
             Spacer()
 
             VStack(spacing: VersoSpacing.sm) {
-                Button(L10n.Onboarding.folderContinueCta) {
+                VersoPrimaryButton(L10n.Onboarding.folderContinueCta, theme: colors) {
                     AnalyticsService.shared.track("onboarding.stepCompleted", parameters: ["step": "folder_picker"])
                     onNext()
                 }
-                .buttonStyle(VersoButtonStyle(variant: .primary, theme: colors))
                 .disabled(!folderSelected)
 
                 // FAB-328: Continue disables until a folder is chosen, but nothing on
